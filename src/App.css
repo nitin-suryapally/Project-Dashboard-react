@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: black;
+  }
+}
+
+@layer components {
+  .loading-container {
+    @apply flex flex-col items-center justify-center py-24 space-y-4 text-center;
+  }
+
+  .spinner {
+    @apply w-12 h-12 border-4 border-slate-200 border-t-indigo-500 rounded-full animate-spin;
+  }
+
+  .error-container {
+    @apply flex flex-col items-center justify-center py-24 space-y-4 text-center bg-red-500/10 border border-red-500/20 rounded-2xl p-8 max-w-md mx-auto;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-24 space-y-4 text-center bg-slate-800/50 rounded-2xl p-12 border-2 border-dashed border-slate-600 max-w-lg mx-auto;
+  }
+
+  .dashboard-container {
+    @apply min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 p-8;
+  }
+
+  .dashboard-header {
+    @apply max-w-7xl mx-auto mb-12;
+  }
+
+  .dashboard-title {
+    @apply text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-2;
+  }
+
+  .stats-badge {
+    @apply ml-4 bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .controls-row {
+    @apply flex flex-col lg:flex-row gap-4 mt-8 items-start lg:items-center;
+  }
+
+  .search-container {
+    @apply relative flex-1 max-w-md;
+  }
+
+  .search-icon {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none;
+  }
+
+  .search-input {
+    @apply w-full pl-12 pr-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent transition-all duration-200;
+  }
+
+  .filter-sort-group {
+    @apply flex gap-3 flex-wrap;
+  }
+
+  .filter-select,
+  .sort-select {
+    @apply px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent transition-all duration-200;
+  }
+
+  .projects-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+
+  .project-card {
+    @apply bg-slate-900/50 backdrop-blur-md border border-slate-800/50 rounded-2xl p-6 hover:border-indigo-500/50 hover:bg-slate-900/70 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300;
+  }
+
+  .card-header {
+    @apply flex items-start justify-between mb-4 gap-3;
+  }
+
+  .project-title {
+    @apply text-xl font-bold text-white line-clamp-2  transition-colors duration-200;
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide shadow-lg;
+  }
+
+  .status-active {
+    @apply bg-green-500/20 text-green-400 border border-green-500/30;
+  }
+  .status-in-progress {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+  .status-completed {
+    @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+  .status-on-hold {
+    @apply bg-orange-500/20 text-orange-400 border border-orange-500/30;
+  }
+
+  .project-description {
+    @apply text-slate-400 line-clamp-3 mb-6 leading-relaxed;
+  }
+
+  .card-footer {
+    @apply flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-800/50;
+  }
+
+  .project-id {
+    @apply font-mono bg-slate-800/50 px-2 py-1 rounded;
+  }
+}
+
+@layer utilities {
+  .retry-btn,
+  .refresh-btn {
+    @apply px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50;
+  }
+
+  .error-icon,
+  .empty-icon {
+    @apply text-6xl mb-4 opacity-75;
+  }
+}
